@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerdas Ceria</title>
+<style>
+body{font-family:sans-serif;background:#FFF7E6;text-align:center;padding:15px}
+.card{background:#fff;padding:20px;border-radius:20px}
+.big{font-size:100px;color:#E53E3E;font-weight:bold}
+button{padding:14px;margin:6px;border:none;border-radius:15px;font-size:20px;color:#fff}
+</style></head><body>
+<h1>🌟 CERDAS CERIA KIDS 🌟</h1>
+<h2>Bahasa Indonesia - Tebak Huruf</h2>
+<button style="background:#FF9800" onclick="suara('Halo ayo belajar')">🔊 SUARA</button>
+<div class="card">
+<div class="big" id="huruf">A</div>
+<p id="ket">A = APEL</p>
+<button id="b1" style="background:#38A169" onclick="cek(1)">APEL</button>
+<button id="b2" style="background:#2B6CB0" onclick="cek(2)">BOLA</button>
+<button id="b3" style="background:#D69E2E" onclick="cek(3)">CERI</button>
+<p id="msg">Skor: 0 - Pencet jawaban yang bener!</p>
+<button style="background:#38A169" onclick="acak()">🎲 ACAK - GANTI HURUF</button>
+</div>
+<script>
+var data=[["A","APEL"],["B","BOLA"],["C","CERI"],["D","DUKU"],["E","ELANG"],["F","FOTO"],["G","GAJAH"],["H","HARIMAU"],["I","IKAN"],["J","JERUK"],["K","KUDA"],["L","LUMBA"],["M","MANGGA"],["N","NANAS"],["O","OBAT"],["P","PISANG"],["R","RUSA"],["S","SAPI"],["T","TIKUS"],["U","ULAR"],["W","WORTEL"],["Y","YOYO"],["Z","ZEBRA"]];
+var skor=0, idx=0, pil=[];
+function suara(t){
+try{
+var u=new SpeechSynthesisUtterance(t); u.lang='id-ID';
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(u);
+}catch(e){}
+}
+function acak(){
+idx=Math.floor(Math.random()*data.length);
+document.getElementById('huruf').innerText=data[idx][0];
+document.getElementById('ket').innerText=data[idx][0]+" = "+data[idx][1];
+pil=[data[idx][1]];
+while(pil.length<3){
+var r=data[Math.floor(Math.random()*data.length)][1];
+if(pil.indexOf(r)==-1) pil.push(r);
+}
+pil.sort(function(){return Math.random()-0.5});
+document.getElementById('b1').innerText=pil[0];
+document.getElementById('b2').innerText=pil[1];
+document.getElementById('b3').innerText=pil[2];
+document.getElementById('msg').innerText='Skor: '+skor+' - Ayo tebak!';
+}
+function cek(n){
+if(pil[n-1]===data[idx][1]){
+skor=skor+10;
+document.getElementById('msg').innerText='BENAR! Skor: '+skor;
+suara('Benar hebat');
+acak();
+}else{
+document.getElementById('msg').innerText='Coba lagi! Skor: '+skor;
+suara('Coba lagi');
+}
+}
+acak();
+</script></body></html>
