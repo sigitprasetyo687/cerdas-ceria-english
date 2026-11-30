@@ -1,60 +1,109 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cerdas Ceria</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO SIGIT!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;background:#FFF7E6;text-align:center;padding:15px}
-.card{background:#fff;padding:20px;border-radius:20px}
-.big{font-size:100px;color:#E53E3E;font-weight:bold}
-button{padding:14px;margin:6px;border:none;border-radius:15px;font-size:20px;color:#fff}
-</style></head><body>
-<h1>🌟 CERDAS CERIA KIDS 🌟</h1>
-<h2>Bahasa Indonesia - Tebak Huruf</h2>
-<button style="background:#FF9800" onclick="suara('Halo ayo belajar')">🔊 SUARA</button>
-<div class="card">
-<div class="big" id="huruf">A</div>
-<p id="ket">A = APEL</p>
-<button id="b1" style="background:#38A169" onclick="cek(1)">APEL</button>
-<button id="b2" style="background:#2B6CB0" onclick="cek(2)">BOLA</button>
-<button id="b3" style="background:#D69E2E" onclick="cek(3)">CERI</button>
-<p id="msg">Skor: 0 - Pencet jawaban yang bener!</p>
-<button style="background:#38A169" onclick="acak()">🎲 ACAK - GANTI HURUF</button>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Fredoka',Arial,sans-serif;font-style:normal!important}
+body{background:#FFE066;min-height:100vh;padding:12px}
+.halo{background:#FFD93D;color:#FF6B9D;font-size:36px;font-weight:700;padding:8px 22px;border-radius:50px;border:5px solid #FF6B9D;display:inline-block;box-shadow:0 6px 0 #E91E63}
+.sub{background:#fff;color:#FF6B9D;font-weight:600;display:inline-block;padding:6px 18px;border-radius:20px;margin-top:8px;font-size:16px;border:3px solid #FF6B9D}
+.karakter{font-size:90px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:430px;margin:10px auto;padding-bottom:60px}
+.btn{border:none;border-radius:20px;padding:15px 6px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(4px)}
+.card{background:#fff;border-radius:25px;padding:18px;max-width:430px;margin:12px auto;text-align:center;border:4px solid #FF6B9D;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.soal{font-size:65px}.soal-teks{font-size:22px;font-weight:700;margin:8px 0}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pil{border:none;padding:14px;border-radius:16px;font-size:18px;font-weight:700;cursor:pointer;background:#FFE066;box-shadow:0 5px 0 #E6C200}
+.kembali{margin-top:14px;background:#FF6B9D;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:700;width:100%;font-size:16px}
+.footer{text-align:center;font-weight:600;color:#7A5A00;margin-top:8px}
+.hidden{display:none}
+.c1{background:#4D96FF}.c2{background:#9B5DE5}.c3{background:#F15BB5}.c4{background:#00BBF9}.c5{background:#FEE440;color:#7A5A00}.c6{background:#FF6B35}.c7{background:#00F5D4;color:#00695C}.c8{background:#FF9F1C}.c9{background:#E63946}.c10{background:#2A9D8F}.c11{background:#7209B7}.c12{background:#3A86FF}.c13{background:#FB5607}.c14{background:#FF006E}.c15{background:#06D6A0}.c16{background:#8338EC}
+#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#FFE066;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;flex-direction:column}
+.lockBox{background:#fff;border:4px solid #FF6B9D;border-radius:30px;padding:25px;width:100%;max-width:350px;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.lockBox input{width:100%;padding:14px;font-size:20px;text-align:center;border-radius:15px;border:3px solid #FFD93D;margin:12px 0;font-family:'Fredoka',Arial;font-weight:700}
+.lockBtn{width:100%;background:#FF6B9D;color:#fff;border:none;padding:14px;border-radius:20px;font-weight:700;font-size:18px;box-shadow:0 6px 0 #C2185
+</style>
+</head>
+<body>
+
+<!-- LAYAR PASSWORD -->
+<div id="lockScreen">
+  <div class="lockBox">
+    <div style="font-size:70px">🔒</div>
+    <div style="font-size:26px;font-weight:900;color:#FF6B9D">HALO SIGIT!</div>
+    <div style="font-weight:800;color:#666;margin:5px 0">Masukin Password Dulu Ya!</div>
+    <input type="password" id="passInput" placeholder="Password...">
+    <button class="lockBtn" onclick="cekPassword()">MASUK 🚀</button>
+    <div id="passSalah" style="color:red;font-weight:900;margin-top:10px"></div>
+    <div style="margin-top:12px;font-size:13px;color:#999">Masukkan password sesuai variasi Shopee kamu</div>
+  </div>
 </div>
+
+<!-- MENU -->
+<div id="menu" style="text-align:center">
+  <div class="halo">HALO SIGIT!</div><br>
+  <div class="sub">Kamu Pintar Hari Ini 🌟 - 16 GAME!</div>
+  <div class="karakter">👧🏻</div>
+  <div class="grid" id="menuGrid"></div>
+  <div class="footer">CERDAS CERIA KIDS - Buat SIGIT ❤️<br>Skor: <span id="skorTotal">0</span> ⭐</div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="card hidden">
+  <div style="font-weight:900;color:#E91E63">Game: <span id="judulGame"></span> | Skor: <span id="skorGame">0</span></div>
+  <div class="soal" id="tampilSoal"></div>
+  <div class="soal-teks" id="tanyaSoal"></div>
+  <div class="pilihan" id="pilihan"></div>
+  <div id="pesan" style="margin-top:12px;font-weight:900;font-size:19px;color:#00BBF9;min-height:26px"></div>
+  <button class="kembali" onclick="keMenu()">🏠 KEMBALI KE MENU</button>
+</div>
+
 <script>
-var data=[["A","APEL"],["B","BOLA"],["C","CERI"],["D","DUKU"],["E","ELANG"],["F","FOTO"],["G","GAJAH"],["H","HARIMAU"],["I","IKAN"],["J","JERUK"],["K","KUDA"],["L","LUMBA"],["M","MANGGA"],["N","NANAS"],["O","OBAT"],["P","PISANG"],["R","RUSA"],["S","SAPI"],["T","TIKUS"],["U","ULAR"],["W","WORTEL"],["Y","YOYO"],["Z","ZEBRA"]];
-var skor=0, idx=0, pil=[];
-function suara(t){
-try{
-var u=new SpeechSynthesisUtterance(t); u.lang='id-ID';
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(u);
-}catch(e){}
+// === GANTI PASSWORD DI SINI BEB ===
+const PASSWORDS = ["syera", "syera1", "syera2", "syera3", "syera4", "syera5"];
+
+let skorTotal=0, skorGame=0;
+function cekPassword(){
+  let p=document.getElementById('passInput').value;
+  if(PASSWORDS.map(x=>x.toLowerCase()).includes(p.toLowerCase().trim())){
+    document.getElementById('lockScreen').style.display='none';
+    bicara("Halo SIGIT! Selamat bermain!");
+  } else {
+    document.getElementById('passSalah').innerText="Password Salah! Coba lagi ya!";
+  }
 }
-function acak(){
-idx=Math.floor(Math.random()*data.length);
-document.getElementById('huruf').innerText=data[idx][0];
-document.getElementById('ket').innerText=data[idx][0]+" = "+data[idx][1];
-pil=[data[idx][1]];
-while(pil.length<3){
-var r=data[Math.floor(Math.random()*data.length)][1];
-if(pil.indexOf(r)==-1) pil.push(r);
-}
-pil.sort(function(){return Math.random()-0.5});
-document.getElementById('b1').innerText=pil[0];
-document.getElementById('b2').innerText=pil[1];
-document.getElementById('b3').innerText=pil[2];
-document.getElementById('msg').innerText='Skor: '+skor+' - Ayo tebak!';
-}
-function cek(n){
-if(pil[n-1]===data[idx][1]){
-skor=skor+10;
-document.getElementById('msg').innerText='BENAR! Skor: '+skor;
-suara('Benar hebat');
-acak();
-}else{
-document.getElementById('msg').innerText='Coba lagi! Skor: '+skor;
-suara('Coba lagi');
-}
-}
-acak();
-</script></body></html>
+document.getElementById('passInput').addEventListener('keypress',function(e){if(e.key==='Enter') cekPassword();});
+
+const DATA={
+ANGKA:[{q:"1 + 1 = ?",e:"🔢",o:["2","3","5","1"],a:"2"},{q:"2 + 2 = ?",e:"🔢",o:["3","4","6","2"],a:"4"},{q:"Angka setelah 5?",e:"5️⃣",o:["6","4","7","9"],a:"6"},{q:"3 + 2 = ?",e:"🍎",o:["5","4","6","3"],a:"5"},{q:"10 - 1 = ?",e:"🔟",o:["9","8","10","11"],a:"9"}],
+HURUF:[{q:"Huruf apa setelah A?",e:"🅰️",o:["B","C","D","Z"],a:"B"},{q:"A - B - ?",e:"🔤",o:["C","D","E","F"],a:"C"},{q:"Huruf awal BOLA?",e:"⚽",o:["B","A","C","D"],a:"B"},{q:"Huruf awal APEL?",e:"🍎",o:["A","B","C","D"],a:"A"},{q:"S-Y-E-?",e:"👧",o:["R","A","E","S"],a:"R"}],
+WARNA:[{q:"Apa Warna Apel?",e:"🍎",o:["Merah","Biru","Hijau","Kuning"],a:"Merah"},{q:"Warna Pisang?",e:"🍌",o:["Kuning","Merah","Ungu","Hitam"],a:"Kuning"},{q:"Warna Langit?",e:"☁️",o:["Biru","Merah","Pink","Hitam"],a:"Biru"},{q:"Warna Daun?",e:"🌿",o:["Hijau","Merah","Kuning","Pink"],a:"Hijau"},{q:"Warna Matahari?",e:"☀️",o:["Kuning","Biru","Ungu","Hijau"],a:"Kuning"}],
+HEWAN:[{q:"Hewan apa ini?",e:"🦁",o:["Singa","Kucing","Anjing","Sapi"],a:"Singa"},{q:"Hewan ini?",e:"🐱",o:["Kucing","Singa","Ayam","Bebek"],a:"Kucing"},{q:"Suara Moo?",e:"🐄",o:["Sapi","Kucing","Ayam","Kuda"],a:"Sapi"},{q:"Hewan ini?",e:"🐘",o:["Gajah","Kuda","Sapi","Ayam"],a:"Gajah"},{q:"Hewan ini?",e:"🐶",o:["Anjing","Kucing","Sapi","Ayam"],a:"Anjing"}],
+BUAH:[{q:"Buah apa ini?",e:"🍎",o:["Apel","Pisang","Jeruk","Mangga"],a:"Apel"},{q:"Buah ini?",e:"🍌",o:["Pisang","Apel","Anggur","Jeruk"],a:"Pisang"},{q:"Buah ini?",e:"🍊",o:["Jeruk","Apel","Pisang","Mangga"],a:"Jeruk"},{q:"Buah ini?",e:"🥭",o:["Mangga","Apel","Pisang","Jeruk"],a:"Mangga"},{q:"Buah ini?",e:"🍇",o:["Anggur","Apel","Jeruk","Pisang"],a:"Anggur"}],
+BENTUK:[{q:"Bentuk apa ini?",e:"⭐",o:["Bintang","Lingkaran","Kotak","Segitiga"],a:"Bintang"},{q:"Bentuk ini?",e:"🔴",o:["Lingkaran","Kotak","Bintang","Segitiga"],a:"Lingkaran"},{q:"Bentuk ini?",e:"🟦",o:["Kotak","Bintang","Lingkaran","Segitiga"],a:"Kotak"},{q:"Bentuk ini?",e:"🔺",o:["Segitiga","Kotak","Bintang","Lingkaran"],a:"Segitiga"},{q:"Bentuk ini?",e:"❤️",o:["Hati","Kotak","Bintang","Lingkaran"],a:"Hati"}],
+SAYUR:[{q:"Sayur apa ini?",e:"🥕",o:["Wortel","Bayam","Tomat","Kentang"],a:"Wortel"},{q:"Sayur ini?",e:"🍅",o:["Tomat","Wortel","Bayam","Timun"],a:"Tomat"},{q:"Sayur ini?",e:"🥦",o:["Brokoli","Wortel","Tomat","Bayam"],a:"Brokoli"},{q:"Sayur ini?",e:"🥬",o:["Sawi","Wortel","Tomat","Bayam"],a:"Sawi"},{q:"Sayur ini?",e:"🥒",o:["Timun","Wortel","Tomat","Bayam"],a:"Timun"}],
+KENDARAAN:[{q:"Kendaraan apa ini?",e:"🚗",o:["Mobil","Motor","Bus","Kereta"],a:"Mobil"},{q:"Kendaraan ini?",e:"🏍️",o:["Motor","Mobil","Bus","Kereta"],a:"Motor"},{q:"Kendaraan ini?",e:"🚌",o:["Bus","Mobil","Motor","Kereta"],a:"Bus"},{q:"Kendaraan ini?",e:"✈️",o:["Pesawat","Mobil","Motor","Bus"],a:"Pesawat"},{q:"Kendaraan ini?",e:"🚢",o:["Kapal","Mobil","Motor","Bus"],a:"Kapal"}],
+PROFESI:[{q:"Siapa yang mengajar?",e:"👩‍🏫",o:["Guru","Dokter","Polisi","Pilot"],a:"Guru"},{q:"Siapa yang mengobati?",e:"👩‍⚕️",o:["Dokter","Guru","Polisi","Pilot"],a:"Dokter"},{q:"Siapa yang menangkap penjahat?",e:"👮",o:["Polisi","Guru","Dokter","Pilot"],a:"Polisi"},{q:"Siapa yang masak?",e:"👩‍🍳",o:["Koki","Guru","Dokter","Polisi"],a:"Koki"},{q:"Siapa yang terbangkan pesawat?",e:"👨‍✈️",o:["Pilot","Guru","Dokter","Polisi"],a:"Pilot"}],
+BENDA:[{q:"Buat menulis?",e:"✏️",o:["Pensil","Sendok","Gunting","Sisir"],a:"Pensil"},{q:"Buat makan?",e:"🥄",o:["Sendok","Pensil","Gunting","Sisir"],a:"Sendok"},{q:"Buat memotong?",e:"✂️",o:["Gunting","Pensil","Sendok","Sisir"],a:"Gunting"},{q:"Buat menyisir?",e:"🪮",o:["Sisir","Pensil","Sendok","Gunting"],a:"Sisir"},{q:"Buat tidur?",e:"🛏️",o:["Kasur","Meja","Kursi","Pintu"],a:"Kasur"}],
+MUSIK:[{q:"Alat musik apa ini?",e:"🎸",o:["Gitar","Piano","Drum","Seruling"],a:"Gitar"},{q:"Alat musik ini?",e:"🎹",o:["Piano","Gitar","Drum","Seruling"],a:"Piano"},{q:"Alat musik ini?",e:"🥁",o:["Drum","Gitar","Piano","Seruling"],a:"Drum"},{q:"Alat musik ini?",e:"🎻",o:["Biola","Gitar","Piano","Drum"],a:"Biola"},{q:"Alat musik ini?",e:"🎺",o:["Terompet","Gitar","Piano","Drum"],a:"Terompet"}],
+OLAHRAGA:[{q:"Olahraga apa ini?",e:"⚽",o:["Sepak Bola","Bulu Tangkis","Renang","Lari"],a:"Sepak Bola"},{q:"Olahraga ini?",e:"🏸",o:["Bulu Tangkis","Sepak Bola","Renang","Lari"],a:"Bulu Tangkis"},{q:"Olahraga ini?",e:"🏊",o:["Renang","Sepak Bola","Bulu Tangkis","Lari"],a:"Renang"},{q:"Olahraga ini?",e:"🏃",o:["Lari","Sepak Bola","Renang","Bulu Tangkis"],a:"Lari"},{q:"Olahraga ini?",e:"🚴",o:["Sepeda","Sepak Bola","Renang","Lari"],a:"Sepeda"}],
+"LAWAN KATA":[{q:"Apa Lawan PANAS?",e:"🔥",o:["Dingin","Hangat","Panas","Terang"],a:"Dingin"},{q:"Lawan BESAR?",e:"🐘",o:["Kecil","Besar","Tinggi","Panjang"],a:"Kecil"},{q:"Lawan SIANG?",e:"☀️",o:["Malam","Pagi","Sore","Siang"],a:"Malam"},{q:"Lawan TINGGI?",e:"🦒",o:["Rendah","Tinggi","Besar","Panjang"],a:"Rendah"},{q:"Lawan CEPAT?",e:"🐇",o:["Lambat","Cepat","Kencang","Kuat"],a:"Lambat"}],
+TUBUH:[{q:"Buat melihat?",e:"👀",o:["Mata","Telinga","Hidung","Mulut"],a:"Mata"},{q:"Buat mendengar?",e:"👂",o:["Telinga","Mata","Hidung","Mulut"],a:"Telinga"},{q:"Buat mencium?",e:"👃",o:["Hidung","Mata","Telinga","Mulut"],a:"Hidung"},{q:"Buat makan?",e:"👄",o:["Mulut","Mata","Telinga","Hidung"],a:"Mulut"},{q:"Buat memegang?",e:"✋",o:["Tangan","Kaki","Mata","Telinga"],a:"Tangan"}],
+ALAM:[{q:"Apa yang Ada di langit siang?",e:"☀️",o:["Matahari","Bulan","Bintang","Awan"],a:"Matahari"},{q:"Ada di langit malam?",e:"🌙",o:["Bulan","Matahari","Awan","Pelangi"],a:"Bulan"},{q:"Turun saat hujan?",e:"🌧️",o:["Air Hujan","Salju","Angin","Api"],a:"Air Hujan"},{q:"Warna-warni setelah hujan?",e:"🌈",o:["Pelangi","Bulan","Matahari","Awan"],a:"Pelangi"},{q:"Tempat ikan?",e:"🌊",o:["Laut","Gunung","Hutan","Sawah"],a:"Laut"}],
+MAKANAN:[{q:"Makanan apa ini?",e:"🍚",o:["Nasi","Roti","Mie","Bakso"],a:"Nasi"},{q:"Makanan ini?",e:"🍞",o:["Roti","Nasi","Mie","Bakso"],a:"Roti"},{q:"Makanan ini?",e:"🍜",o:["Mie","Nasi","Roti","Bakso"],a:"Mie"},{q:"Makanan ini?",e:"🍩",o:["Donat","Nasi","Roti","Mie"],a:"Donat"},{q:"Makanan ini?",e:"🍦",o:["Es Krim","Nasi","Roti","Mie"],a:"Es Krim"}]
+};
+const EMOJI={ANGKA:"🔢",HURUF:"🔤",WARNA:"🎨",HEWAN:"🦁",BUAH:"🍎",BENTUK:"⭐",SAYUR:"🥕",KENDARAAN:"🚗",PROFESI:"👩‍🏫",BENDA:"✏️",MUSIK:"🎸",OLAHRAGA:"⚽","LAWAN KATA":"🔄",TUBUH:"👀",ALAM:"🌈",MAKANAN:"🍚"};
+let keys=Object.keys(DATA); let grid=document.getElementById('menuGrid');
+keys.forEach((k,i)=>{let b=document.createElement('button');b.className='btn c'+(i+1);b.innerText=EMOJI[k]+" "+k;b.onclick=()=>mulai(k);grid.appendChild(b);});
+function bicara(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u);}catch(e){}}
+function mulai(k){skorGame=0;document.getElementById('skorGame').innerText=0;document.getElementById('judulGame').innerText=k;window.kat=k;document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');tampil();}
+function tampil(){let d=DATA[window.kat][Math.floor(Math.random()*5)];window.saat=d;document.getElementById('tampilSoal').innerText=d.e;document.getElementById('tanyaSoal').innerText=d.q;document.getElementById('pesan').innerText="";let w=document.getElementById('pilihan');w.innerHTML="";[...d.o].sort(()=>Math.random()-0.5).forEach(o=>{let b=document.createElement('button');b.className='pil';b.innerText=o;b.onclick=()=>cek(o);w.appendChild(b);});bicara(d.q);}
+function cek(j){if(j===window.saat.a){skorGame+=10;skorTotal+=10;document.getElementById('skorGame').innerText=skorGame;document.getElementById('skorTotal').innerText=skorTotal;document.getElementById('pesan').innerText="HEBAT SIGIT! 🎉";bicara("Hebat SIGIT! Kamu pintar!");setTimeout(tampil,1100);}else{document.getElementById('pesan').innerText="Yuk coba lagi SIGIT! 💪";bicara("Yuk coba lagi SIGIT");}}
+function keMenu(){document.getElementById('game').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');}
+</script>
+</body>
+</html>
